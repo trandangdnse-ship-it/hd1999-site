@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HD1999 · Bảng điều khiển dự án</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --text: #1b2130; --muted: #6b7385; --line: #e3e6eb; --chip: #eef1f5;
+    --accent: #2563eb; --ok: #15803d; --warn: #c2410c; --bad: #dc2626; --wait: #7c3aed; --auto: #0e7490;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1117; --card: #161a22; --text: #e6e9ef; --muted: #9aa3b5; --line: #29303b; --chip: #212732;
+    --accent: #60a5fa; --ok: #4ade80; --warn: #fb923c; --bad: #f87171; --wait: #a78bfa; --auto: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+  .top { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 24px 6px; }
+  h1 { font-size: 18px; margin: 0; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  nav { display: flex; gap: 2px; padding: 0 20px; overflow-x: auto; }
+  nav a { padding: 8px 12px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; font-size: 13.5px; }
+  nav a.on { color: var(--text); border-color: var(--accent); font-weight: 600; }
+  nav a .n { font-size: 11px; background: var(--bad); color: #fff; border-radius: 99px; padding: 0 6px; margin-left: 4px; }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 5px 11px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 13px; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.on { border-color: var(--accent); color: var(--accent); }
+  main { padding: 18px 24px 48px; max-width: 1440px; margin: 0 auto; }
+  section { display: none; gap: 16px; }
+  section.on { display: grid; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .tile, .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+  .tile .k { color: var(--muted); font-size: 12px; }
+  .tile .v { font-size: 26px; font-weight: 650; margin: 2px 0; line-height: 1.2; }
+  .tile .v small { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; }
+  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .card h3 { font-size: 13px; margin: 12px 0 6px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .count { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .bar { height: 8px; background: var(--chip); border-radius: 99px; overflow: hidden; position: relative; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .bar > b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--warn); }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { padding: 7px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+  ul.list li:first-child { border-top: 0; }
+  a.t { color: var(--text); text-decoration: none; }
+  a.t:hover { color: var(--accent); text-decoration: underline; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .due { font-size: 12px; white-space: nowrap; color: var(--muted); text-align: right; }
+  .over { color: var(--bad) !important; font-weight: 600; }
+  .soon { color: var(--warn) !important; font-weight: 600; }
+  .pill { display: inline-block; padding: 0 8px; border-radius: 99px; font-size: 11px; background: var(--chip); color: var(--muted); white-space: nowrap; line-height: 18px; }
+  .c-ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .c-acc { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  .c-wait { background: color-mix(in srgb, var(--wait) 16%, transparent); color: var(--wait); }
+  .c-bad { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+  .c-warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+  .c-auto { background: color-mix(in srgb, var(--auto) 16%, transparent); color: var(--auto); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; background: var(--muted); }
+  .dot.chay { background: var(--ok); } .dot.cho, .dot.chua_tao, .dot.chua { background: var(--warn); } .dot.loi { background: var(--bad); }
+  .empty { color: var(--muted); font-style: italic; padding: 4px 0; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; border-top: 0; white-space: nowrap; }
+  th.s { cursor: pointer; } th.s:hover { color: var(--accent); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.cur td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  tr.moc td:first-child { font-weight: 700; }
+  tr.past td { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+  select, input { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font: inherit; font-size: 13px; }
+  .banner { padding: 9px 12px; border-radius: 10px; font-size: 13px; border: 1px solid var(--line); background: var(--card); }
+  .banner.bad { border-color: color-mix(in srgb, var(--bad) 50%, var(--line)); background: color-mix(in srgb, var(--bad) 7%, var(--card)); }
+  .banner.warn { border-color: color-mix(in srgb, var(--warn) 50%, var(--line)); background: color-mix(in srgb, var(--warn) 7%, var(--card)); }
+  .alerts { display: grid; gap: 8px; }
+  .kanban { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; }
+  .col { background: var(--chip); border-radius: 12px; padding: 10px; min-height: 120px; }
+  .col h4 { margin: 0 0 8px; font-size: 13px; display: flex; justify-content: space-between; }
+  .kc { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .kc .meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .tl { display: grid; grid-template-columns: 92px 1fr auto; gap: 4px 10px; font-size: 13px; }
+  .tl > div { padding: 5px 0; border-top: 1px solid var(--line); }
+  .tl .g { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tl .now { color: var(--accent); font-weight: 700; }
+  .tl .done { color: var(--muted); }
+  .phase { display: grid; grid-template-columns: 150px 1fr 90px; gap: 10px; align-items: center; margin: 7px 0; font-size: 13px; }
+  .pc { border-left: 4px solid var(--line); }
+  .pc.cur { border-left-color: var(--accent); }
+  .pc ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  .lops { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .funnel { display: grid; grid-template-columns: 96px 1fr 58px; gap: 6px; align-items: center; font-size: 12px; margin: 4px 0; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  .chk { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  .chk li { padding: 5px 0 5px 24px; border-top: 1px solid var(--line); position: relative; }
+  .chk li:first-child { border-top: 0; }
+  .chk li::before { content: "☐"; position: absolute; left: 2px; color: var(--muted); }
+  .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .links a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); text-decoration: none; }
+  .links a:hover { border-color: var(--accent); }
+  .muted { color: var(--muted); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--card); color: var(--muted); padding: 5px 11px; cursor: pointer; font: inherit; font-size: 13px; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .g2, .g3 { grid-template-columns: 1fr; } main { padding: 12px; } .top { padding: 10px 12px 4px; } }
+</style>
+<style>#reload,header a[href="/"],a[href="/"]{display:none!important}</style></head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>HD1999 · Chiến dịch 200 khách</h1>
+      <div class="sub" id="sub">Đang tải…</div>
+    </div>
+    <div class="right">
+      <span class="pill" id="mode">—</span>
+      <button class="btn" id="reload" title="Đọc lại Notion ngay">↻ Làm mới</button>
+      <button class="btn" id="theme" title="Sáng/tối">◐</button>
+      <a class="btn" href="/">Bảng giá</a>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <section id="tab-tong-quan"></section>
+  <section id="tab-dau-viec"></section>
+  <section id="tab-lo-trinh"></section>
+  <section id="tab-lop-hoc"></section>
+  <section id="tab-noi-dung"></section>
+  <section id="tab-he-thong"></section>
+  <section id="tab-phap-ly"></section>
+  <section id="tab-lien-ket"></section>
+</main>
+<script>
+const TABS = [
+  ["tong-quan", "Hôm nay"], ["dau-viec", "Đầu việc"], ["lo-trinh", "Lộ trình & KPI"], ["lop-hoc", "Lớp học & sự kiện"],
+  ["noi-dung", "Nội dung & SEO"], ["he-thong", "Hệ thống 24/7"], ["phap-ly", "Pháp lý & rủi ro"], ["lien-ket", "Liên kết"]];
+const ST = ["Chưa làm", "Đang làm", "Chờ duyệt", "Bị chặn", "Xong"];
+const STC = {"Xong": "c-ok", "Đang làm": "c-acc", "Chờ duyệt": "c-wait", "Bị chặn": "c-bad", "Chưa làm": ""};
+const PC = {"Anh Đang": "c-warn", "Claude Code": "c-acc", "Tự động": "c-auto"};
+let D = null, VIEW = localStorage.getItem("hd_view") || "bang", SORT = ["h", 1];
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const num = n => n == null || n === "" ? "—" : Number(n).toLocaleString("vi-VN");
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = new Date(s + "T00:00:00"); d.setDate(d.getDate() + n); return iso(d); };
+const diff = (a, b) => Math.round((new Date(a + "T00:00:00") - new Date(b + "T00:00:00")) / 864e5);
+const dm = s => s ? `${s.slice(8, 10)}/${s.slice(5, 7)}` : "—";
+const dmy = s => s ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : "—";
+const THU = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+const thu = s => THU[new Date(s + "T00:00:00").getDay()];
+const pill = (t, c = "") => t ? `<span class="pill ${c}">${esc(t)}</span>` : "";
+const bar = (v, max, mark, color) => `<div class="bar"><i style="width:${Math.min(100, pct(v, max))}%;${color ? "background:" + color : ""}"></i>${mark != null ? `<b style="left:${Math.min(100, pct(mark, max))}%"></b>` : ""}</div>`;
+const card = (title, body, extra = "") => `<div class="card"><h2>${title}${extra}</h2>${body}</div>`;
+
+function dueCls(h, t) {
+  if (!h || t === "Xong") return "";
+  const n = diff(h, today());
+  return n < 0 ? "over" : n <= 2 ? "soon" : "";
+}
+function dueTxt(h, t) {
+  if (!h) return "không hạn";
+  if (t === "Xong") return dm(h);
+  const n = diff(h, today());
+  return n < 0 ? `trễ ${-n} ngày` : n === 0 ? "hôm nay" : n === 1 ? "mai" : `${thu(h)} ${dm(h)}`;
+}
+function taskLi(x, showOwner = false) {
+  return `<li><div><a class="t" href="${esc(x.url)}" target="_blank">${esc(x.v)}</a>
+    <div class="note">${pill(x.t, STC[x.t])} ${showOwner ? pill(x.p, PC[x.p]) : ""} ${x.mk ? "§" + esc(x.mk) : ""}${x.kq ? " · " + esc(x.kq) : ""}</div></div>
+    <div class="due ${dueCls(x.h, x.t)}">${dueTxt(x.h, x.t)}</div></li>`;
+}
+const listOr = (arr, fn, empty = "Không có") => arr.length ? `<ul class="list">${arr.map(fn).join("")}</ul>` : `<div class="empty">${empty}</div>`;
+const byDue = (a, b) => (a.h || "9999").localeCompare(b.h || "9999");
+
+// ---------- tính toán chung ----------
+function ctx() {
+  const K = D.ke_hoach || {}, t = today();
+  const weeks = K.tuan || [];
+  const wk = weeks.find(w => w.bd <= t && t <= w.kt) || (t < (weeks[0] || {}).bd ? weeks[0] : weeks[weeks.length - 1]) || {};
+  const kpi = D.kpi || [];
+  const kpiOf = bd => kpi.find(k => k.bd === bd) || {};
+  const lastKpi = [...kpi].reverse().find(k => k.khach != null) || {};
+  const phase = (K.giai_doan || []).find(g => g.tu <= t && t <= g.den) || (K.giai_doan || [])[0] || {};
+  const viec = D.viec || [];
+  const lop = (K.lop || []).map(l => ({...l, ...((D.lop || []).find(x => x.k === l.k) || {})}));
+  const camp = D.chien_dich || {};
+  const day = diff(t, camp.bat_dau || "2026-12-10") + 1, total = diff(camp.ket_thuc || "2027-06-09", camp.bat_dau || "2026-12-10") + 1;
+  return {K, t, weeks, wk, kpi, kpiOf, lastKpi, phase, viec, lop, camp, day, total};
+}
+
+function events(c, from, to) {
+  const ev = [];
+  for (const l of c.lop) l.buoi.forEach((b, i) => ev.push({d: b, gio: "20:00", ten: `${l.k} buổi ${i + 1}`, loai: "lop"}));
+  for (const e of c.K.su_kien || []) ev.push({d: e.ngay, den: e.den, ten: e.ten, loai: e.loai});
+  for (const x of c.viec) if (x.h && x.t !== "Xong" && /mốc/i.test(x.v)) ev.push({d: x.h, ten: x.v, loai: "moc"});
+  for (let d = from; d <= to; d = addDays(d, 1)) if (new Date(d + "T00:00:00").getDay() === 0 && d >= "2026-12-13") ev.push({d, gio: "20:30", ten: "Livestream hỏi đáp", loai: "live"});
+  return ev.filter(e => (e.den || e.d) >= from && e.d <= to).sort((a, b) => a.d.localeCompare(b.d) || (a.gio || "").localeCompare(b.gio || ""));
+}
+const EVC = {lop: "c-acc", webinar: "c-wait", workshop: "c-wait", nghi: "", noi_dung: "c-auto", moc: "c-bad", live: "c-warn"};
+const EVN = {lop: "Lớp", webinar: "Webinar", workshop: "Workshop", nghi: "Nghỉ", noi_dung: "Nội dung", moc: "Mốc", live: "Live"};
+
+function alerts(c) {
+  const a = [], t = c.t;
+  for (const [k, v] of Object.entries(D.loi_notion || {})) a.push(["bad", `Notion bảng <b>${esc(k)}</b> chưa đọc được: ${esc(v)}. Kiểm tra trang “Trung tâm điều hành” đã <b>Kết nối</b> với tích hợp chưa.`]);
+  if (!D.co_token) a.push(["warn", `Trang đang dùng <b>ảnh chụp</b> Notion. Chạy <code>NHAP-NOTION-TOKEN.bat</code> để đọc Notion trực tiếp.`]);
+  for (const g of c.K.trigger || []) if (g.trang_thai === "loi") a.push(["bad", `Trigger <b>${esc(g.ham)}</b> lỗi: ${esc(g.ghi_chu)}`]);
+  const over = c.viec.filter(x => x.t !== "Xong" && x.h && x.h < t);
+  if (over.length) a.push(["bad", `<b>${over.length}</b> đầu việc trễ hạn (${over.filter(x => x.p === "Anh Đang").length} của anh, ${over.filter(x => x.p === "Claude Code").length} của Claude).`]);
+  const blk = c.viec.filter(x => x.t === "Bị chặn");
+  if (blk.length) a.push(["warn", `<b>${blk.length}</b> việc bị chặn – phần lớn chờ anh mở khóa (xem tab Đầu việc).`]);
+  const xm = c.viec.find(x => /Hỏi DNSE/.test(x.v || ""));
+  if (xm && xm.t !== "Xong") { const n = diff(c.K.xac_minh_han || xm.h, t); a.push([n <= 2 ? "bad" : "warn", `7 điều cần xác minh với DNSE: hạn ${dm(c.K.xac_minh_han)} (${n < 0 ? "trễ " + -n + " ngày" : "còn " + n + " ngày"}).`]); }
+  const k = c.lastKpi;
+  if (k.khach != null && c.wk.min && k.khach < c.wk.min) a.push(["bad", `Khách lũy kế ${k.khach} dưới mốc tối thiểu tuần W${c.wk.w} (${c.wk.min}). Xem “Khi chậm tiến độ”.`]);
+  for (const l of c.lop) {
+    const n = diff(l.buoi[0], t);
+    if (n >= 0 && n <= 14 && (l.dk ?? 0) < (c.K.lop_nguong || {}).dang_ky_toi_thieu) a.push(["warn", `${l.k} khai giảng ${dm(l.buoi[0])} (còn ${n} ngày): ${l.dk ?? 0} đăng ký, ngưỡng an toàn 50.`]);
+  }
+  return a;
+}
+
+// ---------- TAB: Hôm nay ----------
+function rTongQuan(c) {
+  const t = c.t, w = c.wk, k = c.lastKpi;
+  const khach = k.khach ?? c.camp.khach_luy_ke ?? 0;
+  const mine = c.viec.filter(x => x.p === "Anh Đang" && x.t !== "Xong" && x.t !== "Chờ duyệt" && x.h && x.h <= addDays(t, 7)).sort(byDue);
+  const nodate = c.viec.filter(x => x.p === "Anh Đang" && x.t !== "Xong" && !x.h);
+  const duyet = c.viec.filter(x => x.t === "Chờ duyệt").sort(byDue);
+  const chan = c.viec.filter(x => x.t === "Bị chặn").sort(byDue);
+  const claude = c.viec.filter(x => x.p === "Claude Code" && (x.t === "Đang làm" || (x.t === "Chưa làm" && x.h && x.h <= addDays(t, 7)))).sort(byDue);
+  const done = c.viec.filter(x => x.t === "Xong").length;
+  const ev = events(c, t, addDays(t, 14));
+  const al = alerts(c);
+  const tiles = `<div class="tiles">
+    <div class="tile"><div class="k">Khách lũy kế · mốc W${w.w ?? "–"}</div><div class="v">${num(khach)} <small>/ ${w.min ?? 0}–${w.mt ?? 0}</small></div>${bar(khach, 200, w.min)}<div class="note">Đích 200 (tối thiểu 180) · 09/06/2027</div></div>
+    <div class="tile"><div class="k">Cộng đồng sở hữu</div><div class="v">${num(k.cd)} <small>/ ${num(w.cd)}</small></div>${bar(k.cd || 0, 1500, w.cd)}<div class="note">Zalo + Telegram · đích 1.500</div></div>
+    <div class="tile"><div class="k">Khách hoạt động 30 ngày</div><div class="v">${num(k.hd)} <small>/ ${num(w.hd)}</small></div>${bar(k.hd || 0, 80, w.hd)}<div class="note">Đích 80 ở tuần 26</div></div>
+    <div class="tile"><div class="k">Tiến độ đầu việc</div><div class="v">${done} <small>/ ${c.viec.length}</small></div>${bar(done, c.viec.length)}<div class="note">${c.viec.filter(x => x.t === "Đang làm").length} đang làm · ${chan.length} bị chặn</div></div>
+    <div class="tile"><div class="k">Giai đoạn hiện tại</div><div class="v" style="font-size:19px">${esc(c.phase.ma || "—")}</div><div class="note">${dm(c.phase.tu)} → ${dm(c.phase.den)} · chỉ tiêu ${c.phase.khach ?? 0} khách</div><div class="note">${c.day < 1 ? `Còn ${1 - c.day} ngày tới ngày khởi động 10/12` : `Ngày ${c.day}/${c.total} của chiến dịch`}</div></div>
+  </div>`;
+  const alertHtml = al.length ? `<div class="alerts">${al.map(([cl, m]) => `<div class="banner ${cl}">${m}</div>`).join("")}</div>` : "";
+  const sched = scheduleFor(c, t);
+  return `${tiles}${alertHtml}
+  <div class="g2">
+    ${card("Việc của anh Đang (trễ + 7 ngày tới)", listOr(mine, x => taskLi(x), "Không có việc đến hạn 🎉") + (nodate.length ? `<h3>Chưa đặt hạn</h3>` + listOr(nodate, x => taskLi(x)) : ""), `<span class="count">${mine.length}</span>`)}
+    ${card(`Lịch hôm nay · ${thu(t)} ${dmy(t)}`, sched)}
+  </div>
+  <div class="g3">
+    ${card("Chờ anh duyệt", listOr(duyet, x => taskLi(x, true)), `<span class="count">${duyet.length}</span>`)}
+    ${card("Bị chặn – cần mở khóa", listOr(chan, x => taskLi(x, true)), `<span class="count">${chan.length}</span>`)}
+    ${card("Claude Code đang/sắp làm", listOr(claude, x => taskLi(x)), `<span class="count">${claude.length}</span>`)}
+  </div>
+  <div class="g2">
+    ${card("14 ngày tới", ev.length ? `<div class="tl">${ev.map(e => `<div class="g">${thu(e.d)} ${dm(e.d)}${e.gio ? " " + e.gio : ""}</div><div>${esc(e.ten)}${e.den ? ` <span class="muted">→ ${dm(e.den)}</span>` : ""}</div><div>${pill(EVN[e.loai], EVC[e.loai])}</div>`).join("")}</div>` : `<div class="empty">Không có sự kiện</div>`)}
+    ${card(`Tuần này · W${w.w ?? "–"} (${dm(w.bd)}–${dm(w.kt)})`, `<div style="margin-bottom:8px">${esc(w.sk || "")}</div>
+      <table><tr><th></th><th class="n">Tối thiểu</th><th class="n">Mục tiêu</th><th class="n">Thực tế</th></tr>
+      <tr><td>Khách lũy kế</td><td class="n">${w.min ?? "—"}</td><td class="n">${w.mt ?? "—"}</td><td class="n">${num(c.kpiOf(w.bd).khach)}</td></tr>
+      <tr><td>Cộng đồng sở hữu</td><td class="n" colspan="2">${num(w.cd)}</td><td class="n">${num(c.kpiOf(w.bd).cd)}</td></tr>
+      <tr><td>Khách hoạt động</td><td class="n" colspan="2">${num(w.hd)}</td><td class="n">${num(c.kpiOf(w.bd).hd)}</td></tr></table>
+      <h3>Trọng tâm giai đoạn</h3><ul style="margin:0;padding-left:18px;font-size:13px">${(c.phase.trong_tam || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${c.phase.moc ? `<div class="note" style="margin-top:6px">Mốc: ${esc(c.phase.moc)}</div>` : ""}`)}
+  </div>`;
+}
+
+function scheduleFor(c, d) {
+  const N = (c.K.ngay_he_thong || {}), dow = new Date(d + "T00:00:00").getDay();
+  let rows = dow === 0 ? N.chu_nhat : dow === 6 ? N.thu_bay : (N.ngay_thuong || []).filter(r => !r.thu || r.thu.includes(dow));
+  if (dow === 1) rows = [...(N.thu_hai || []), ...rows];
+  rows = [...(rows || [])];
+  const lop = c.lop.find(l => l.buoi.includes(d));
+  if (lop && !rows.some(r => /Lớp học/.test(r.viec))) rows.push({gio: "20:00", den: "21:00", viec: `Lớp ${lop.k} buổi ${lop.buoi.indexOf(d) + 1}`, ai: "Anh Đang"});
+  else if (lop) rows = rows.map(r => /Lớp học/.test(r.viec) ? {...r, viec: `Lớp ${lop.k} buổi ${lop.buoi.indexOf(d) + 1}`} : r);
+  else rows = rows.filter(r => !/Lớp học/.test(r.viec));
+  rows.sort((a, b) => (/^\d/.test(a.gio) ? a.gio : "99").localeCompare(/^\d/.test(b.gio) ? b.gio : "99"));
+  const now = new Date(), hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const isToday = d === today();
+  let nowMarked = false;
+  const pre = d < "2026-12-10" ? `<div class="note" style="margin-bottom:6px">Tuần chuẩn bị: lịch dưới là nhịp chạy từ 10/12; trigger đang bật chạy thật.</div>` : "";
+  return pre + `<div class="tl">${rows.map(r => {
+    const end = r.den || r.gio;
+    let cls = "";
+    if (isToday && /^\d/.test(r.gio)) { if (end < hm) cls = "done"; else if (!nowMarked && r.gio <= hm) { cls = "now"; nowMarked = true; } }
+    return `<div class="g ${cls}">${esc(r.gio)}${r.den ? "–" + esc(r.den) : ""}</div><div class="${cls}">${esc(r.viec)}</div><div>${pill(r.ai, PC[r.ai] || (/Anh/.test(r.ai) ? "c-warn" : "c-auto"))}</div>`;
+  }).join("")}</div>`;
+}
+
+// ---------- TAB: Đầu việc ----------
+const F = {q: "", p: "", t: "", g: "", m: "", an_xong: false};
+function rDauViec(c) {
+  const opts = (k, arr) => `<select data-f="${k}"><option value="">${{p: "Mọi người", t: "Mọi trạng thái", g: "Mọi giai đoạn", m: "Mọi mảng"}[k]}</option>${arr.map(x => `<option ${F[k] === x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
+  const uniq = k => [...new Set(c.viec.map(x => x[k]).filter(Boolean))].sort();
+  const G = (c.K.giai_doan || []).map(g => g.ma);
+  const rows = c.viec.filter(x => (!F.q || (x.v + " " + (x.kq || "") + " " + (x.mk || "")).toLowerCase().includes(F.q.toLowerCase()))
+    && (!F.p || x.p === F.p) && (!F.t || x.t === F.t) && (!F.g || x.g === F.g) && (!F.m || x.m === F.m) && (!F.an_xong || x.t !== "Xong"));
+  const stat = (key, keys) => keys.map(k => { const a = c.viec.filter(x => x[key] === k); const d = a.filter(x => x.t === "Xong").length;
+    return `<div class="phase"><span>${esc(k)}</span>${bar(d, a.length || 1)}<span class="muted">${d}/${a.length}</span></div>`; }).join("");
+  let body;
+  if (VIEW === "kanban") {
+    body = `<div class="kanban">${ST.map(s => { const a = rows.filter(x => x.t === s).sort(byDue);
+      return `<div class="col"><h4>${pill(s, STC[s])}<span class="count">${a.length}</span></h4>${a.map(x => `<div class="kc"><a class="t" href="${esc(x.url)}" target="_blank">${esc(x.v)}</a><div class="meta">${pill(x.p, PC[x.p])}<span class="pill ${dueCls(x.h, x.t) ? "c-bad" : ""}">${dueTxt(x.h, x.t)}</span>${pill(x.m)}</div></div>`).join("")}</div>`; }).join("")}</div>`;
+  } else if (VIEW === "giai-doan") {
+    body = G.concat(uniq("g").filter(g => !G.includes(g))).map(g => { const a = rows.filter(x => x.g === g).sort(byDue); if (!a.length) return "";
+      return `<h3>${esc(g)} <span class="count">${a.filter(x => x.t === "Xong").length}/${a.length} xong</span></h3><ul class="list">${a.map(x => taskLi(x, true)).join("")}</ul>`; }).join("");
+  } else {
+    const [sk, sd] = SORT;
+    const sorted = [...rows].sort((a, b) => String(a[sk] ?? "￿").localeCompare(String(b[sk] ?? "￿"), "vi") * sd);
+    const th = (k, l) => `<th class="s" data-sort="${k}">${l}${sk === k ? (sd > 0 ? " ▲" : " ▼") : ""}</th>`;
+    body = `<div class="scroll"><table><tr>${th("v", "Việc")}${th("t", "Trạng thái")}${th("p", "Phụ trách")}${th("h", "Hạn")}${th("g", "Giai đoạn")}${th("m", "Mảng")}${th("u", "Ưu tiên")}${th("mk", "Mục")}<th>Kết quả</th></tr>
+      ${sorted.map(x => `<tr><td><a class="t" href="${esc(x.url)}" target="_blank">${esc(x.v)}</a></td><td>${pill(x.t, STC[x.t])}</td><td>${pill(x.p, PC[x.p])}</td><td class="${dueCls(x.h, x.t)}" style="white-space:nowrap">${x.h ? dm(x.h) : "—"}</td><td>${esc(x.g)}</td><td>${esc(x.m)}</td><td>${esc(x.u)}</td><td>${esc(x.mk)}</td><td class="note">${esc(x.kq)}</td></tr>`).join("")}</table></div>`;
+  }
+  return `<div class="g3">
+    ${card("Theo giai đoạn", stat("g", G))}
+    ${card("Theo mảng", stat("m", uniq("m")))}
+    ${card("Theo người", stat("p", uniq("p")) + `<h3>Trạng thái</h3><div class="legend">${ST.map(s => `<span>${pill(s, STC[s])} ${c.viec.filter(x => x.t === s).length}</span>`).join("")}</div>`)}
+  </div>
+  <div class="card">
+    <div class="filters">
+      <input data-f="q" placeholder="Tìm việc, kết quả, mục…" value="${esc(F.q)}" style="min-width:220px">
+      ${opts("p", uniq("p"))}${opts("t", ST)}${opts("g", G)}${opts("m", uniq("m"))}
+      <label class="muted" style="font-size:13px"><input type="checkbox" data-f="an_xong" ${F.an_xong ? "checked" : ""}> Ẩn việc xong</label>
+      <span class="count">${rows.length}/${c.viec.length} việc</span>
+      <span style="flex:1"></span>
+      <div class="seg">${[["bang", "Bảng"], ["kanban", "Kanban"], ["giai-doan", "Theo giai đoạn"]].map(([k, l]) => `<button data-view="${k}" class="${VIEW === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    </div>
+    ${body || `<div class="empty">Không có việc khớp bộ lọc</div>`}
+  </div>`;
+}
+
+// ---------- TAB: Lộ trình ----------
+function chart(c) {
+  const W = 900, H = 260, L = 40, R = 12, T = 12, B = 28, ws = c.weeks;
+  const x = i => L + (W - L - R) * i / 26, y = v => T + (H - T - B) * (1 - v / 210);
+  const line = (key, src) => ws.map((w, i) => { const v = src ? (c.kpiOf(w.bd)[key]) : w[key]; return v == null ? null : `${x(w.w)},${y(v)}`; }).filter(Boolean);
+  const curX = x(c.wk.w ?? 0);
+  const act = line("khach", true);
+  let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:300px">`;
+  for (const v of [0, 50, 100, 150, 200]) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (const w of ws) if (w.w % 2 === 0 || w.moc) g += `<text x="${x(w.w)}" y="${H - 8}" text-anchor="middle" ${w.moc ? 'style="font-weight:700"' : ""}>W${w.w}</text>`;
+  for (const p of c.K.giai_doan || []) { const w = ws.find(w => w.bd >= p.tu); if (w && w.w) g += `<line x1="${x(w.w - .5)}" x2="${x(w.w - .5)}" y1="${T}" y2="${H - B}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${x(w.w - .5) + 4}" y="${T + 10}">${esc(p.ma.split(" ")[0])}</text>`; }
+  g += `<rect x="${curX - 6}" y="${T}" width="12" height="${H - T - B}" fill="var(--accent)" opacity=".1"/>`;
+  g += `<polyline fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" points="${line("min").join(" ")}"/>`;
+  g += `<polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${line("mt").join(" ")}"/>`;
+  if (act.length) g += `<polyline fill="none" stroke="var(--ok)" stroke-width="3" points="${act.join(" ")}"/>` + act.map(p => `<circle cx="${p.split(",")[0]}" cy="${p.split(",")[1]}" r="3.5" fill="var(--ok)"/>`).join("");
+  for (const w of ws.filter(w => w.moc)) g += `<circle cx="${x(w.w)}" cy="${y(w.min)}" r="4" fill="var(--card)" stroke="var(--warn)" stroke-width="2"><title>Mốc W${w.w}: tối thiểu ${w.min}</title></circle>`;
+  return g + `</svg><div class="legend"><span><i style="background:var(--accent)"></i>Mục tiêu</span><span><i style="background:var(--muted)"></i>Tối thiểu</span><span><i style="background:var(--ok)"></i>Thực tế (Notion KPI)</span><span>◯ Mốc kiểm tra</span></div>`;
+}
+function rLoTrinh(c) {
+  const t = c.t, CM = c.K.co_che || {dong: []};
+  const phases = (c.K.giai_doan || []).map(p => `<div class="card pc ${p === c.phase ? "cur" : ""}"><h2>${esc(p.ma)} <span class="count">${dm(p.tu)} → ${dm(p.den)}</span></h2>
+    <div class="note">Chỉ tiêu giai đoạn: <b>${p.khach}</b> khách · lũy kế ${p.luy_ke}</div>
+    <ul>${(p.trong_tam || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>${p.moc ? `<div class="note" style="margin-top:6px">🎯 ${esc(p.moc)}</div>` : ""}</div>`).join("");
+  const rows = c.weeks.map(w => { const k = c.kpiOf(w.bd), cur = w === c.wk, past = w.kt < t;
+    const st = k.khach == null ? "" : k.khach >= w.mt ? pill("Đạt mục tiêu", "c-ok") : k.khach >= w.min ? pill("Trên tối thiểu", "c-acc") : pill("Dưới mốc", "c-bad");
+    return `<tr class="${cur ? "cur" : ""} ${w.moc ? "moc" : ""} ${past && !cur ? "past" : ""}"><td>W${String(w.w).padStart(2, "0")}${w.moc ? " ★" : ""}</td><td style="white-space:nowrap">${dm(w.bd)}–${dm(w.kt)}</td>
+      <td class="n">${w.min}</td><td class="n">${w.mt}</td><td class="n"><b>${num(k.khach)}</b></td><td>${st}</td><td class="n">${num(w.cd)}</td><td class="n">${num(k.cd)}</td><td class="n">${num(w.hd)}</td><td class="n">${num(k.hd)}</td>
+      <td class="n">${num(k.dk)}</td><td class="n">${num(k.video)}</td><td class="n">${num(k.seo)}</td><td class="n">${k.thu_nhap != null ? num(k.thu_nhap) : "—"}</td><td class="note">${esc(w.sk)}${k.suc_khoe ? `<br>⚙ ${esc(k.suc_khoe)}` : ""}${k.bai_hoc ? `<br>💡 ${esc(k.bai_hoc)}` : ""}</td></tr>`; }).join("");
+  const cm = `<table><tr><th>Cơ chế</th>${(CM.cot || []).map(x => `<th class="n">${x}</th>`).join("")}<th class="n">Tổng</th><th>Tỷ trọng</th></tr>
+    ${CM.dong.map(r => `<tr><td>${esc(r.ten)}</td>${r.so.map(n => `<td class="n">${n}</td>`).join("")}<td class="n"><b>${r.tong}</b></td><td style="min-width:110px">${bar(r.tong, 200, 70)}<span class="note">${pct(r.tong, 200)}%</span></td></tr>`).join("")}
+    <tr><td><b>Tổng giai đoạn</b></td>${(CM.cot || []).map((_, i) => `<td class="n"><b>${CM.dong.reduce((s, r) => s + r.so[i], 0)}</b></td>`).join("")}<td class="n"><b>200</b></td><td></td></tr></table>
+    <div class="note" style="margin-top:6px">${esc(CM.ghi_chu)} Vạch cam = trần 35%.</div>`;
+  return `${card("Khách lũy kế: mục tiêu, tối thiểu, thực tế", chart(c))}
+    <div class="g2">${phases}</div>
+    ${card("Chỉ tiêu theo cơ chế chuyển đổi (§7.1)", cm)}
+    ${card("Bảng 26 tuần (Notion Mốc & KPI tuần)", `<div class="scroll"><table><tr><th>Tuần</th><th>Ngày</th><th class="n">Tối thiểu</th><th class="n">Mục tiêu</th><th class="n">Khách</th><th></th><th class="n">Mốc CĐ</th><th class="n">CĐ thực</th><th class="n">Mốc HĐ</th><th class="n">HĐ thực</th><th class="n">ĐK lớp</th><th class="n">Video</th><th class="n">SEO</th><th class="n">Thu nhập ước (đ)</th><th>Sự kiện</th></tr>${rows}</table></div>`, `<span class="count">★ = mốc kiểm tra</span>`)}`;
+}
+
+// ---------- TAB: Lớp học ----------
+function rLopHoc(c) {
+  const t = c.t, N = c.K.lop_nguong || {};
+  const cards = c.lop.map(l => {
+    const end = l.buoi[3], st = t > end ? "Đã xong" : t >= l.buoi[0] ? "Đang học" : l.tt || "Sắp mở";
+    const dk = l.dk ?? 0, b1 = l.b1 ?? 0, b3 = l.b3 ?? 0, tk = l.tk ?? 0;
+    const f = (lab, v, base, nguong) => `<div class="funnel"><span>${lab}</span>${bar(v, Math.max(base, 1), nguong)}<span class="${nguong != null && base && v < nguong && t > l.buoi[0] ? "over" : "muted"}">${num(v)}${base && lab !== "Đăng ký" ? ` · ${pct(v, base)}%` : ""}</span></div>`;
+    const days = diff(l.buoi[0], t);
+    return `<div class="card pc ${st === "Đang học" || (days >= 0 && days <= 14) ? "cur" : ""}"><h2>${esc(l.k)} ${pill(st, st === "Đã xong" ? "c-ok" : st === "Đang học" ? "c-acc" : st === "Đang tuyển" ? "c-warn" : "")}</h2>
+      <div class="note">${l.buoi.map(b => `${thu(b)} ${dm(b)}`).join(" · ")} · 20:00</div>
+      <div class="note">${days > 0 ? `Khai giảng sau ${days} ngày` : ""} Chỉ tiêu <b>${l.ct}</b> khách</div>
+      <div style="margin-top:8px">${f("Đăng ký", dk, N.dang_ky_toi_thieu, null)}${f("Dự buổi 1", b1, dk, Math.ceil(dk * (N.du_buoi1_pct || 40) / 100))}${f("Học ≥3 buổi", b3, dk, null)}${f("Mở tài khoản", tk, b3, Math.ceil(b3 * (N.mo_tk_pct || 30) / 100))}</div>
+      <div class="funnel"><span>Đạt chỉ tiêu</span>${bar(tk, l.ct)}<span class="muted">${tk}/${l.ct}</span></div>
+      ${l.url ? `<a class="note" href="${esc(l.url)}" target="_blank">Mở trên Notion ↗</a>` : ""}</div>`;
+  }).join("");
+  const tot = c.lop.reduce((s, l) => ({ct: s.ct + l.ct, dk: s.dk + (l.dk || 0), tk: s.tk + (l.tk || 0)}), {ct: 0, dk: 0, tk: 0});
+  const ev = events(c, "2026-12-01", "2027-06-30").filter(e => e.loai !== "live" && e.loai !== "lop");
+  return `<div class="tiles">
+      <div class="tile"><div class="k">Khách từ lớp học</div><div class="v">${tot.tk} <small>/ 88</small></div>${bar(tot.tk, 88)}<div class="note">Cơ chế lớn nhất (44%)</div></div>
+      <div class="tile"><div class="k">Tổng đăng ký 10 khóa</div><div class="v">${tot.dk} <small>/ 500</small></div>${bar(tot.dk, 500)}<div class="note">Ngưỡng an toàn 50/khóa</div></div>
+      <div class="tile"><div class="k">Tổng chỉ tiêu khóa</div><div class="v">${tot.ct}</div><div class="note">K1–K10 · thứ 3 & thứ 5, 20:00</div></div>
+    </div>
+    <div class="banner">${esc(N.ghi_chu || "")} Số liệu từ Notion “Lớp học” (Apps Script đếm từ Form).</div>
+    <div class="lops">${cards}</div>
+    <div class="g2">${card("Webinar, workshop, kỳ nghỉ, chuỗi nội dung", `<div class="tl">${ev.map(e => `<div class="g ${e.d < t ? "done" : ""}">${thu(e.d)} ${dm(e.d)}</div><div class="${e.d < t ? "done" : ""}">${esc(e.ten)}${e.den ? ` <span class="muted">→ ${dm(e.den)}</span>` : ""}</div><div>${pill(EVN[e.loai], EVC[e.loai])}</div>`).join("")}</div><div class="note" style="margin-top:8px">Livestream hỏi đáp mỗi Chủ nhật 20:30.</div>`)}
+    ${card("Khi lớp chậm (§7.5)", `<table>${(c.K.khi_cham || []).slice(0, 3).map(r => `<tr><td><b>${esc(r.tin_hieu)}</b></td><td>${esc(r.hanh_dong)}</td></tr>`).join("")}</table>`)}</div>`;
+}
+
+// ---------- TAB: Nội dung ----------
+function rNoiDung(c) {
+  const t = c.t, d0 = new Date(t + "T00:00:00"), mon = addDays(t, -((d0.getDay() + 6) % 7)), sun = addDays(mon, 6);
+  const nd = D.noi_dung || [], seo = D.seo || [], tn = D.thi_nghiem || [];
+  const posted = nd.filter(x => x.tt === "Đã đăng" && x.ngay && x.ngay.slice(0, 10) >= mon && x.ngay.slice(0, 10) <= sun);
+  const MAP = {"TikTok": x => x.kenh.includes("TikTok"), "Facebook Reels": x => x.kenh.includes("Facebook Reels"), "Thẻ tin Fanpage": x => x.loai === "Bài Fanpage",
+    "YouTube Shorts": x => x.kenh.includes("Shorts"), "YouTube dài": x => x.loai === "YouTube dài", "Bài Zalo": x => x.loai === "Bài Zalo",
+    "Bản tin Telegram": x => x.loai === "Bản tin Telegram", "Bài SEO": x => x.loai === "Bài SEO"};
+  const cad = (c.K.nhip_dang || []).map(r => { const n = posted.filter(MAP[r.kenh] || (() => false)).length;
+    return `<tr><td>${esc(r.kenh)}</td><td class="n">${r.tuan}${r.toi_da ? "–" + r.toi_da : ""}</td><td class="n"><b>${n}</b></td><td style="min-width:120px">${bar(n, r.tuan)}</td><td class="note">${esc(r.ghi_chu)}</td></tr>`; }).join("");
+  const stOrder = ["Ý tưởng", "Chờ duyệt", "Đã duyệt", "Đã lên lịch", "Đã đăng", "Bỏ"];
+  const pipe = stOrder.map(s => `<span>${pill(s, s === "Đã đăng" ? "c-ok" : s === "Chờ duyệt" ? "c-wait" : s === "Đã lên lịch" ? "c-acc" : "")} <b>${nd.filter(x => x.tt === s).length}</b></span>`).join("");
+  const sched = nd.filter(x => x.tt === "Đã lên lịch" && x.ngay).map(x => x.ngay.slice(0, 10)).sort();
+  const qdays = sched.length ? diff(sched[sched.length - 1], t) : 0;
+  const top = [...nd].filter(x => x.diem != null).sort((a, b) => b.diem - a.diem).slice(0, 8);
+  const seoRows = seo.length ? `<table><tr><th>Bài</th><th>Cụm</th><th>Trạng thái</th><th>Đăng</th><th class="n">Nhấp 28n</th></tr>${seo.map(s => `<tr><td><a class="t" href="${esc(s.url)}" target="_blank">${esc(s.ten)}</a><div class="note">${esc(s.tu_khoa)}</div></td><td>${esc(s.cum)}</td><td>${pill(s.tt, s.tt === "Đã đăng" ? "c-ok" : s.tt === "Chờ duyệt" ? "c-wait" : "")}</td><td>${dm(s.ngay)}</td><td class="n">${num(s.nhap)}</td></tr>`).join("")}</table>` : `<div class="empty">Chưa có bài SEO nào trên Notion. Blog SEO dựng tuần 2 (hạn 20/12); 4 bài đầu trước 23/12.</div>`;
+  const tnRows = tn.length ? `<table><tr><th>Thí nghiệm</th><th>Biến</th><th>Tuần</th><th class="n">A</th><th class="n">B</th><th>Kết luận</th></tr>${tn.map(e => `<tr><td><a class="t" href="${esc(e.url)}" target="_blank">${esc(e.ten)}</a><div class="note">${esc(e.chi_so)}</div></td><td>${esc(e.bien)}</td><td>${esc(e.tuan)}</td><td class="n">${num(e.a)}</td><td class="n">${num(e.b)}</td><td>${pill(e.kl, e.kl === "B thắng" ? "c-ok" : e.kl === "Đang chạy" ? "c-acc" : "")}</td></tr>`).join("")}</table>` : `<div class="empty">Chưa có thí nghiệm. T5 chạy lần đầu CN 13/12 với E1–E3.</div>`;
+  return `<div class="banner">${esc(c.K.hang_doi || "")}${D.nguon_bang && D.nguon_bang.noi_dung !== "notion" ? " · Số liệu nội dung chỉ hiện khi trang đọc Notion trực tiếp." : ""}</div>
+  <div class="g2">
+    ${card(`Nhịp đăng tuần này (${dm(mon)}–${dm(sun)}) so với §8.3`, `<table><tr><th>Kênh</th><th class="n">Chỉ tiêu</th><th class="n">Đã đăng</th><th></th><th>Ghi chú</th></tr>${cad}</table>`)}
+    ${card("Dòng chảy nội dung (Notion Nội dung & sản phẩm)", `<div class="legend" style="gap:12px;margin-bottom:10px">${pipe}</div>
+      <div class="phase"><span>Hàng đợi đã lên lịch</span>${bar(Math.max(qdays, 0), 14, 7)}<span class="${qdays < 7 ? "over" : "muted"}">${Math.max(qdays, 0)} ngày</span></div>
+      <h3>Hiệu quả cao nhất (Điểm hiệu quả)</h3>${listOr(top, x => `<li><div><a class="t" href="${esc(x.url)}" target="_blank">${esc(x.ten)}</a><div class="note">${esc(x.loai)} · ${esc((x.kenh || []).join(", "))} · ${num(x.xem)} xem · ${num(x.hanh_dong)} hành động</div></div><div class="due">${num(x.diem)}</div></li>`, "Chưa có số liệu")}
+      <h3>Phân bổ công sức (§8.1)</h3><div class="note">70% video ngắn · 15% YouTube dài + Fanpage · 5% duyệt SEO · 10% Zalo + Telegram. Chỉ số chính: hành động trên 1.000 lượt xem.</div>`)}
+  </div>
+  <div class="g2">${card("Bài viết SEO", seoRows, `<span class="count">${seo.length} bài · 2 bài/tuần</span>`)}${card("Thí nghiệm & công thức (vòng tối ưu §8.12)", tnRows + `<div class="note" style="margin-top:8px">Đổi công thức khi mỗi nhánh ≥6 bài, chênh ≥20%, lặp 2 tuần liền. Lô tuần: 70% công thức · 20% biến thể · 10% thử mới.</div>`)}</div>`;
+}
+
+// ---------- TAB: Hệ thống ----------
+let SCHED_DAY = null;
+function rHeThong(c) {
+  const K = c.K, d = SCHED_DAY || c.t;
+  const pickDays = [...Array(7)].map((_, i) => addDays(c.t, i));
+  const sys = (D.he_thong || []).map(h => `<li><div><span class="dot ${esc(h.trang_thai)}"></span>${esc(h.ten)}<div class="note">${esc(h.ghi_chu)}</div></div><div>${pill(h.trang_thai === "chay" ? "Đang chạy" : h.trang_thai === "loi" ? "Lỗi" : "Chờ", h.trang_thai === "chay" ? "c-ok" : h.trang_thai === "loi" ? "c-bad" : "c-warn")}</div></li>`).join("");
+  const trg = (K.trigger || []).map(g => `<tr><td><span class="dot ${esc(g.trang_thai)}"></span><code>${esc(g.ham)}</code></td><td>${esc(g.lich)}</td><td>${pill({chay: "Chạy", loi: "Lỗi", cho: "Chờ", chua: "Chưa làm"}[g.trang_thai], {chay: "c-ok", loi: "c-bad", cho: "c-warn"}[g.trang_thai] || "")}</td><td class="note">${esc(g.ghi_chu || "")}</td></tr>`).join("");
+  const tv = (K.tac_vu_may || []).map(x => `<tr><td><b>${esc(x.ma)}</b> ${esc(x.ten)}</td><td>${esc(x.lich)}</td><td><code>${esc(x.cron)}</code></td><td>${pill(x.trang_thai === "chay" ? "Chạy" : "Chưa tạo", x.trang_thai === "chay" ? "c-ok" : "c-warn")}</td></tr>`).join("");
+  const qt = (K.ngay_he_thong || {}).quy_thoi_gian || [], qtSum = qt.reduce((s, x) => s + x.gio, 0);
+  return `<div class="g2">
+    ${card("Thành phần hệ thống", `<ul class="list">${sys}</ul>`)}
+    ${card("Lịch chạy theo ngày", `<div class="filters">${pickDays.map(p => `<button class="btn ${p === d ? "on" : ""}" data-day="${p}">${thu(p)} ${dm(p)}</button>`).join("")}</div>${scheduleFor(c, d)}`)}
+  </div>
+  <div class="g2">
+    ${card("Trigger Apps Script", `<table><tr><th>Hàm</th><th>Lịch</th><th>Trạng thái</th><th></th></tr>${trg}</table>`)}
+    ${card("Tác vụ theo lịch trên mây T1–T5", `<table><tr><th>Tác vụ</th><th>Lịch</th><th>Cron</th><th></th></tr>${tv}</table><div class="note" style="margin-top:8px">${esc(K.tac_vu_may_ghi_chu || "")}</div>`)}
+  </div>
+  ${card("Dự phòng khi sự cố (§12.6)", `<div class="scroll"><table><tr><th>Sự cố</th><th>Hệ thống tự làm</th><th>Anh Đang làm</th></tr>${(K.du_phong || []).map(r => `<tr><td><b>${esc(r.su_co)}</b></td><td>${esc(r.tu_dong)}</td><td>${esc(r.anh_dang)}</td></tr>`).join("")}</table></div>`)}
+  <div class="g2">
+    ${card("Hạn mức cần biết (§12.7)", `<table>${(K.han_muc || []).map(r => `<tr><td><b>${esc(r.ten)}</b></td><td>${esc(r.gioi_han)}</td><td class="note">${esc(r.cach)}</td></tr>`).join("")}</table>`)}
+    ${card("Quỹ thời gian của anh mỗi tuần (§12.4)", qt.map(x => `<div class="phase"><span style="font-size:12.5px">${esc(x.viec)}</span>${bar(x.gio, 7)}<span class="muted">${x.gio < 1 ? Math.round(x.gio * 60) + " phút" : x.gio + " giờ"}</span></div>`).join("") + `<div class="note" style="margin-top:6px">Tổng ≈ <b>${qtSum.toFixed(1)} giờ/tuần</b>.</div>`)}
+  </div>`;
+}
+
+// ---------- TAB: Pháp lý ----------
+function rPhapLy(c) {
+  const K = c.K, xm = c.viec.find(x => /Hỏi DNSE/.test(x.v || "")) || {};
+  return `<div class="g2">
+    ${card("7 điều xác minh với DNSE (§1.1)", `<div class="note" style="margin-bottom:6px">Hạn ${dmy(K.xac_minh_han)} · trạng thái ${pill(xm.t || "—", STC[xm.t])} · ghi kết quả vào <code>docs/da-xac-minh.md</code></div><ol style="margin:0;padding-left:20px;font-size:13px">${(K.xac_minh_dnse || []).map(x => `<li style="padding:4px 0">${esc(x.noi_dung)}</li>`).join("")}</ol>`)}
+    ${card("Checklist tuân thủ cho mọi nội dung (§14.4)", `<ul class="chk">${(K.tuan_thu || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
+  </div>
+  <div class="g2">
+    ${card("Khi chậm tiến độ (§7.5)", `<table><tr><th>Tín hiệu</th><th>Hành động</th></tr>${(K.khi_cham || []).map(r => `<tr><td><b>${esc(r.tin_hieu)}</b></td><td>${esc(r.hanh_dong)}</td></tr>`).join("")}</table>`)}
+    ${card("Rủi ro lớn nhất (§7.6)", `<table><tr><th>Rủi ro</th><th>Cách giảm</th></tr>${(K.rui_ro || []).map(r => `<tr><td><b>${esc(r.rui_ro)}</b></td><td>${esc(r.giam)}</td></tr>`).join("")}</table>`)}
+  </div>`;
+}
+
+function rLienKet() {
+  return `<div class="links">${(D.lien_ket || []).map(l => `<a href="${esc(l.url)}" target="${l.url.startsWith("/") ? "_self" : "_blank"}"><b>${esc(l.ten)}</b><div class="note">${esc(l.url)}</div></a>`).join("")}</div>
+  <div class="banner">Nguồn dữ liệu: ${esc(D.nguon || "")} Kế hoạch: <code>ke-hoach.json</code> (trích từ ke-hoach-phieu-dnse-HD1999.md).</div>`;
+}
+
+// ---------- khung ----------
+const R = {"tong-quan": rTongQuan, "dau-viec": rDauViec, "lo-trinh": rLoTrinh, "lop-hoc": rLopHoc, "noi-dung": rNoiDung, "he-thong": rHeThong, "phap-ly": rPhapLy, "lien-ket": rLienKet};
+function cur() { const h = location.hash.slice(1); return R[h] ? h : "tong-quan"; }
+function render() {
+  if (!D) return;
+  const c = ctx(), tab = cur();
+  const over = c.viec.filter(x => x.t !== "Xong" && x.h && x.h < c.t && x.p === "Anh Đang").length;
+  $("#nav").innerHTML = TABS.map(([k, l]) => `<a href="#${k}" class="${k === tab ? "on" : ""}">${l}${k === "tong-quan" && over ? `<span class="n">${over}</span>` : ""}</a>`).join("");
+  for (const [k] of TABS) $("#tab-" + k).classList.toggle("on", k === tab);
+  const el = $("#tab-" + tab);
+  const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
+  el.innerHTML = R[tab](c);
+  if (focus) { const f = el.querySelector(`[data-f="${focus}"]`); if (f) { f.focus(); if (f.setSelectionRange && f.value) f.setSelectionRange(f.value.length, f.value.length); } }
+  const m = D.che_do;
+  $("#mode").textContent = m === "notion_truc_tiep" ? "● Notion trực tiếp" : m === "ket_hop" ? "◐ Notion + ảnh chụp" : "○ Ảnh chụp";
+  $("#mode").className = "pill " + (m === "notion_truc_tiep" ? "c-ok" : m === "ket_hop" ? "c-warn" : "");
+  $("#sub").textContent = `Cập nhật ${new Date(D.cap_nhat).toLocaleString("vi-VN")} · W${c.wk.w ?? "–"} · ${c.phase.ma || ""} · ${c.day < 1 ? `còn ${1 - c.day} ngày tới 10/12` : `ngày ${c.day}/${c.total}`}`;
+}
+document.addEventListener("input", e => { const k = e.target.dataset.f; if (!k) return; F[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value; render(); });
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-view]"); if (v) { VIEW = v.dataset.view; localStorage.setItem("hd_view", VIEW); render(); }
+  const s = e.target.closest("[data-sort]"); if (s) { const k = s.dataset.sort; SORT = [k, SORT[0] === k ? -SORT[1] : 1]; render(); }
+  const d = e.target.closest("[data-day]"); if (d) { SCHED_DAY = d.dataset.day; render(); }
+});
+window.addEventListener("hashchange", render);
+async function load(force) {
+  try {
+    const r = await fetch("data.json", {cache: "no-cache"});
+    D = await r.json(); render();
+  } catch (e) { $("#sub").textContent = "Không tải được dữ liệu: " + e; }
+}
+$("#reload").onclick = () => load(true);
+const th = localStorage.getItem("hd_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.documentElement.dataset.theme = th;
+$("#theme").onclick = () => { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem("hd_theme", n); };
+load(false);
+setInterval(() => { if (!document.activeElement || !document.activeElement.dataset.f) load(false); }, 60000);
+</script>
+</body>
+</html>
